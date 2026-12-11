@@ -1,0 +1,142 @@
+*{
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+	background: #000;
+	overflow: hidden;
+	
+}
+.container{
+	position: relative;
+	width: 200px;
+	height: 320px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 20px;
+	z-index: 2;
+}
+.star{
+	font-size: 30px;
+	position: absolute;
+	top: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	color: gold;
+	animation: glow is infinite alternate;
+}
+.ring{ 
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	border: 4px solid transparent;
+	border-radius: 50%;
+	animation: rotate 3s linear infinite;
+}
+.ring1{
+	width: 65px;
+	height: 65px;
+	top: 35px;
+	left: 67px;
+	border-top-color: #ff00ff;
+	border-right-color: #ff00ff;
+	box-shadow: 0 0 15px #ff00ff;
+	animation-direction: normal;
+}
+.ring2{
+	width: 120px;
+	height: 120px;
+	top: 75px;
+	left: 40px;
+	border-top-color: #00ffff;
+	border-left-color: #00ffff;
+	box-shadow: 0 0 15px #00ffff;
+	animation-direction: reverse;
+	animation-duration: 1.5s;
+}
+.ring3{
+	width: 175px;
+	height: 175px;
+	top: 115px;
+	left: 12px;
+	border-top-color: #39ff14;
+	border-right-color: #39ff14;
+	box-shadow: 0 0 15px #39ff14;
+	animation-direction: normal;
+	animation-duration: 3s;
+}
+
+@keyframes rotate{
+	from{
+		transform: rotate(0deg);
+	}
+	to{
+		transform: rotate(360deg);
+	}
+}
+@keyframes glow{
+	from{
+		text-shadow: 0 0 5px gold;
+	}
+	to{
+		text-shadow: 0 0 25px gold;
+	}
+}
+h1{
+	position: absolute;
+	top: 305px;
+	color: #ff3333;
+	text-shadow: 0 0 15px red;
+	font-size: 28px;
+	text-align: center;
+	white-space: nowrap;
+}
+h2{
+	position: absolute;
+	top: 375px;
+	color: gold;
+	font-family: cursive;
+	font-size: 22px;
+	white-space: nowrap;
+}
+h3{
+	position: absolute;
+	top: 345px;
+	font-size: 11px;
+	color: white;
+	letter-spacing: 20px;
+	text-align: center;
+}
+.snow{
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: 1;
+	
+	background-image: 
+		radial-gradient(white 2px, transparent 3px),
+		radial-gradient(white 1px, transparent 2px),
+		radial-gradient(white 3px, transparent 4px);
+		
+	background-size: 70px 70px, 100px 100px, 150px 150px;
+	animation: snowfall 8s linear infinite;
+}
+
+@keyframes snowfall{
+	from{
+		background-position: 0 0, 0 0, 0 0;
+	}
+	to{
+		background-position: 100px 700px, -100px 800px, 50px 900px;
+	}
+}
